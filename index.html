@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For what once was.</title>
+
+  <!-- Google Fonts: Elegant Serif & Clean Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Fixed background layer & radial vignette overlay -->
+  <div class="background-layer" aria-hidden="true"></div>
+  <div class="overlay-layer" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <!-- 1 & 2. Opening Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-content fade-in">
+        <h1 class="hero-title">For what once was.</h1>
+        <p class="hero-subtitle">Seven years. A lifetime of memories.</p>
+      </div>
+
+      <a href="#letter" class="scroll-cue fade-in" aria-label="Scroll to the letter">
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- 3. Main Letter Section -->
+    <section class="letter-section" id="letter">
+      <article class="letter-container fade-in">
+        <p class="letter-salutation">[Salutation, e.g., Dear ...]</p>
+
+        <div class="letter-body">
+          <p>
+            [Replace this paragraph with your opening thoughts.]
+          </p>
+          <p>
+            [Replace this paragraph with a memory, reflection, or whatever you want to say.]
+          </p>
+          <p>
+            [Add or remove as many &lt;p&gt; paragraphs as you need.]
+          </p>
+        </div>
+
+        <p class="letter-signoff">[Your sign-off]</p>
+      </article>
+    </section>
+
+    <!-- Gallery Section (Auto-populated from GitHub gallery/ folder) -->
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-header fade-in">
+        <div class="divider"></div>
+        <h2 class="gallery-title">ในยามอัสดง ฉันยังคิดถึงเธอ.</h2>
+      </div>
+
+      <div class="gallery-grid fade-in" id="gallery-grid"></div>
+    </section>
+
+    <!-- 4. Closing Section -->
+    <section class="closing-section" id="closing">
+      <div class="closing-content fade-in">
+        <div class="divider"></div>
+        <h2 class="closing-text">เธอจะอยู่ในใจฉันเสมอ.</h2>
+      </div>
+    </section>
+
+    <!-- 5. Quiet Auto-Updating Footer -->
+    <footer class="site-footer fade-in">
+      <p>Last updated: <span id="last-updated">Loading...</span></p>
+    </footer>
+  </main>
+
+  <!-- Audio element -->
+  <audio id="bg-music" preload="metadata"></audio>
+
+  <!-- Floating Minimalist Media Player -->
+  <aside class="music-player" aria-label="Background music player">
+    <img
+      id="track-artwork"
+      class="player-artwork"
+      src="media/cover1.png"
+      alt="Album artwork"
+    />
+
+    <div class="player-info">
+      <p id="track-title" class="player-title">Track Title</p>
+      <p id="track-artist" class="player-artist">Artist Name</p>
+
+      <div class="player-controls">
+        <button id="prev-btn" class="ctrl-btn" aria-label="Previous track">⏮</button>
+        <button id="play-pause-btn" class="ctrl-btn play-btn" aria-label="Play music">▶</button>
+        <button id="next-btn" class="ctrl-btn" aria-label="Next track">⏭</button>
+
+        <div class="volume-control">
+          <button id="mute-btn" class="ctrl-btn" aria-label="Mute">🔊</button>
+          <input
+            type="range"
+            id="volume-slider"
+            class="volume-slider"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.05"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal (click a photo to enlarge) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image">×</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
