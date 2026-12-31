@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Automatically load all images from the GitHub gallery/ folder
+  // Automatically load all images from the GitHub gallery/ folder (newest date first)
   async function loadGitHubGallery() {
     if (!galleryGrid) return;
 
@@ -233,9 +233,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok) throw new Error("Could not fetch gallery folder");
 
       const files = await response.json();
-      const imageFiles = files.filter((file) =>
-        /\.(jpe?g|png|webp|gif)$/i.test(file.name)
-      );
+      const imageFiles = files
+        .filter((file) => /\.(jpe?g|png|webp|gif)$/i.test(file.name))
+        .sort((a, b) => {
+          const dateA = new Date(formatCaption(a.name)).getTime() || 0;
+          const dateB = new Date(formatCaption(b.name)).getTime() || 0;
+
+          // Newest date first
+          if (dateB !== dateA) return dateB - dateA;
+
+          // Fallback if filenames aren't valid dates
+          return b.name.localeCompare(a.name);
+        });
 
       imageFiles.forEach((file) => {
         const captionText = formatCaption(file.name);
