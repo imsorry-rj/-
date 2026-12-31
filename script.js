@@ -114,14 +114,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // Attempt autoplay immediately on load
     playTrack();
 
-    // If blocked by the browser, start playing on the user's first click/tap
+    // If blocked by the browser, start playing on the user's first tap/click anywhere
     const startOnInteraction = () => {
       if (audio.paused) {
         playTrack();
       }
+      document.removeEventListener("pointerdown", startOnInteraction);
       document.removeEventListener("click", startOnInteraction);
       document.removeEventListener("touchstart", startOnInteraction);
     };
+    document.addEventListener("pointerdown", startOnInteraction, { once: true });
     document.addEventListener("click", startOnInteraction, { once: true });
     document.addEventListener("touchstart", startOnInteraction, { once: true });
 
